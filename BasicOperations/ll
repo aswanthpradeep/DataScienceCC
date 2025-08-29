@@ -1,0 +1,56 @@
+#create a dictionary
+student = {
+    "name": "Alice",
+    "age": 20,
+    "roll_number": "A123"
+}
+students = []
+class Student:
+    def __init__(self, name, age, roll_number):
+        self.name = name
+        self.age = age
+        self.roll_number = roll_number
+
+#get student values from user
+name = input("Enter student name: ")
+age = int(input("Enter student age: "))
+roll_number = input("Enter student roll number: ")
+
+student = Student(name, age, roll_number)
+students.append(student)
+
+#display student information with given rollnumber from user
+def display_student_info(roll_number):
+    for student in students:
+        if student.roll_number == roll_number:
+            print("Student Information:")
+            print("Name:", student.name)
+    print("Age:", student.age)
+    print("Roll Number:", student.roll_number)
+
+#display option for user for operations
+def display_options():
+    print("Select an operation:")
+    print("1. Add Student")
+    print("2. Display Student Information")
+    print("3. Exit")
+
+    choice = input("Enter your choice (1-3): ")
+    return choice
+    while True:
+        choice = display_options()
+        if choice == '1':
+            name = input("Enter student name: ")
+            age = int(input("Enter student age: "))
+            roll_number = input("Enter student roll number: ")
+            student = Student(name, age, roll_number)
+            students.append(student)
+            print("Student added successfully.")
+        elif choice == '2':
+            roll_number = input("Enter roll number to display information: ")
+            display_student_info(roll_number)
+        elif choice == '3':
+            print("Exiting program.")
+            break
+        else:
+            print("Invalid choice. Please enter a number from 1 to 3.")

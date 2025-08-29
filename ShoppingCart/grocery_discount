@@ -1,0 +1,35 @@
+# Define items and their corresponding prices
+items = ["milk", "bread", "egg"]
+prices = [40, 25, 5]
+
+# Dictionary to map items to prices for easy lookup
+item_price_map = dict(zip(items, prices))
+
+# To keep track of total cost
+total = 0
+
+# Ask user how many different items they want to buy
+n = int(input("How many different items did you buy? "))
+
+for _ in range(n):
+    item = input("Enter item name: ").lower()
+    if item in item_price_map:
+        qty = int(input(f"Enter quantity of {item}: "))
+        cost = item_price_map[item] * qty
+        total += cost
+    else:
+        print(f"'{item}' is not available in the store.")
+
+# Apply discount
+discount = 0
+if total > 1000:
+    discount = 0.20 * total
+elif total > 500:
+    discount = 0.10 * total
+
+final_total = total - discount
+
+# Print the bill
+print(f"\nTotal before discount: ₹{total}")
+print(f"Discount applied: ₹{discount}")
+print(f"Final amount to pay: ₹{final_total}")
